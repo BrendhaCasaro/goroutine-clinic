@@ -1,4 +1,4 @@
-package screening
+package triage
 
 import (
 	"container/list"
@@ -20,11 +20,6 @@ func (t *Triage) Add() {
 }
 
 func (t *Triage) Consultation(dq *doctor.Doctor) {
-	if t.TriageQueue.Len() == 0 {
-		fmt.Println("Don't have pacients to call. Queue empty.")
-		return
-	}
-
 	current := t.TriageQueue.Front()
 
 	fmt.Printf("Pacient %v in consultation", current.Value)

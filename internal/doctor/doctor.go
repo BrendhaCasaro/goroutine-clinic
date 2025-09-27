@@ -18,11 +18,6 @@ func (dq *Doctor) Add() {
 }
 
 func (dq *Doctor) Consultation() {
-	if dq.DoctorQueue.Len() == 0 {
-		fmt.Println("Don't have pacients to call. Queue empty.")
-		return
-	}
-
 	current := dq.DoctorQueue.Front()
 
 	fmt.Printf("Pacient %v in consultation", current.Value)
