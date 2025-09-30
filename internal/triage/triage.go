@@ -1,33 +1,17 @@
 package triage
 
 import (
-	"container/list"
 	"fmt"
 	"math/rand"
 	"time"
-
-	"github.com/BrendhaCasaro/goroutine-clinic/internal/doctor"
 )
 
-type Triage struct {
-	TriageQueue list.List
-	Ticket      int
-}
+type Triage struct{}
 
-func (t *Triage) Add() {
-	t.Ticket++
-	t.TriageQueue.PushBack(t.Ticket)
-}
-
-func (t *Triage) Consultation(dq *doctor.Doctor) {
-	current := t.TriageQueue.Front()
-
-	fmt.Printf("Pacient %v in consultation", current.Value)
+func (t *Triage) Consultation(pacient string) {
 	r := rand.New(rand.NewSource(time.Now().UnixNano()))
 	ms := r.Intn(2000) + 1000
 	time.Sleep(time.Duration(ms) * time.Millisecond)
-	fmt.Printf("End of consultation for patient %v", current.Value)
 
-	dq.Add()
-	t.TriageQueue.Remove(current)
+	fmt.Printf("End of consultation for patient %s triage\n", pacient)
 }

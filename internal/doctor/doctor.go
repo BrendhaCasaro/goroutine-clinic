@@ -1,30 +1,17 @@
 package doctor
 
 import (
-	"container/list"
 	"fmt"
 	"math/rand"
 	"time"
 )
 
-type Doctor struct {
-	DoctorQueue list.List
-	Ticket      int
-}
+type Doctor struct{}
 
-func (dq *Doctor) Add() {
-	dq.Ticket++
-	dq.DoctorQueue.PushBack(dq.Ticket)
-}
-
-func (dq *Doctor) Consultation() {
-	current := dq.DoctorQueue.Front()
-
-	fmt.Printf("Pacient %v in consultation", current.Value)
+func (dq *Doctor) Consultation(pacient string) {
 	r := rand.New(rand.NewSource(time.Now().UnixNano()))
 	ms := r.Intn(2000) + 1000
 	time.Sleep(time.Duration(ms) * time.Millisecond)
-	fmt.Printf("End of consultation for patient %v", current.Value)
 
-	dq.DoctorQueue.Remove(current)
+	fmt.Printf("End of consultation for patient %s doctor\n", pacient)
 }
